@@ -1,0 +1,273 @@
+/* --- NEXUS AI | MASTER STYLESHEET --- */
+
+:root {
+    --bg-dark: #05070a;
+    --nexus-purple: #a855f7;
+    --nexus-blue: #00d2ff;
+    --glass: rgba(255, 255, 255, 0.03);
+    --border: rgba(255, 255, 255, 0.1);
+}
+
+/* --- BASE LAYOUT --- */
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    background: radial-gradient(circle at top left, #1a1a2e 0%, var(--bg-dark) 100%);
+    color: #e2e8f0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1400px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- CHAT AREA --- */
+.chat-container {
+    flex: 1;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    padding: 40px 20px 140px 20px;
+
+    scrollbar-width: none;
+}
+
+.chat-container::-webkit-scrollbar {
+    display: none;
+}
+
+/* Spacer to avoid tight bottom */
+.chat-container::after {
+    content: "";
+    height: 20px;
+}
+
+/* --- MESSAGE BUBBLES --- */
+.user-msg {
+    align-self: flex-end;
+    max-width: 70%;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, var(--nexus-purple), var(--nexus-blue));
+    color: white;
+    border-radius: 24px 24px 4px 24px;
+    box-shadow: 0 10px 25px rgba(168, 85, 247, 0.2);
+    font-weight: 500;
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.bot-msg {
+    align-self: flex-start;
+    max-width: 75%;
+    padding: 18px 26px;
+
+    background: rgba(20, 20, 30, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+
+    border-radius: 24px 24px 24px 4px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+    line-height: 1.6;
+}
+
+/* Typing Cursor */
+.bot-msg:not(.done)::after {
+    content: '';
+    width: 8px;
+    height: 18px;
+    background: var(--nexus-blue);
+    display: inline-block;
+    margin-left: 5px;
+    vertical-align: middle;
+    animation: blink 0.8s infinite;
+}
+
+/* --- INTERACTION ZONE --- */
+.interaction-zone {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 100%;
+    max-width: 800px;
+
+    height: 140px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background: #05070a;
+
+    z-index: 1000;
+}
+
+/* 🔥 SMOOTH FADE OVERLAY */
+.interaction-zone::before {
+    content: "";
+    position: absolute;
+    top: -80px;
+    left: 0;
+    width: 100%;
+    height: 80px;
+
+    background: linear-gradient(
+        to top,
+        #05070a 0%,
+        rgba(5, 7, 10, 0.9) 40%,
+        rgba(5, 7, 10, 0.6) 70%,
+        transparent 100%
+    );
+
+    pointer-events: none;
+}
+
+/* --- ACTION CHIPS --- */
+.action-chips {
+    display: flex;
+    gap: 12px;
+    pointer-events: auto;
+}
+
+.chip {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    color: #94a3b8;
+    padding: 8px 22px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.chip:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    border-color: var(--nexus-blue);
+    transform: translateY(-2px);
+}
+
+/* --- VOICE BAR --- */
+.voice-command-bar {
+    width: 90%;
+    max-width: 600px;
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(25px);
+
+    border: 1px solid var(--border);
+    border-radius: 100px;
+
+    padding: 0 15px;
+}
+
+/* Mic Centering */
+.status-left,
+.status-right {
+    flex: 1;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.85rem;
+}
+
+.status-right {
+    text-align: right;
+}
+
+/* Mic Button */
+.mic-button-central {
+    width: 48px;
+    height: 48px;
+
+    background: #ffffff;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+}
+
+.voice-command-bar.listening .mic-button-central {
+    background: var(--nexus-purple);
+    color: white;
+    box-shadow: 0 0 35px var(--nexus-purple);
+    transform: scale(1.15);
+}
+
+/* --- ANIMATIONS --- */
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+.text-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+
+    color: white;
+    font-size: 0.95rem;
+}
+
+.text-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}.send-btn {
+    background: linear-gradient(135deg, var(--nexus-purple), var(--nexus-blue));
+    border: none;
+    color: white;
+
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+
+    cursor: pointer;
+}
+
+.send-btn:hover {
+    transform: scale(1.1);
+}

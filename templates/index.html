@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus AI | Futuristic Assistant</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+<div class="app-container">
+    <main class="main-content">
+        <header class="top-nav">
+            <h1>HELLO! I'M <span class="accent-text">NEXUS AI</span></h1>
+        </header>
+
+        <div class="chat-container" id="chat-container"></div>
+
+        <div class="interaction-zone">
+            <div class="action-chips">
+                <button class="chip" onclick="quickAction('Summarize')">Summarize</button>
+                <button class="chip" onclick="quickAction('Explain further')">Explain further</button>
+            </div>
+
+            <div class="voice-command-bar">
+
+    <input 
+        type="text" 
+        id="text-input" 
+        placeholder="Type a message..."
+        class="text-input"
+    />
+
+    <button id="send-btn" class="send-btn">➤</button>
+
+    <button class="mic-button-central" id="mic-btn">🎙️</button>
+
+</div>
+
+            <p class="legal-notice">Nexus AI listens only when you speak.</p>
+        </div>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
